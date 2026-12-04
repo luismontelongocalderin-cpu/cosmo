@@ -82,7 +82,8 @@ function listenOnPlanetForm() {
     planetForm.addEventListener("submit", addPlanet);
 }
 
-// ---------- Start everything ----------
+
+
 listenOnSunButton();
 showPlanets();
 listenOnPlanetForm();
