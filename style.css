@@ -553,9 +553,7 @@ a {
     }
 }
 
-/* ==========================================================
-   CSS · EXAMEN (Tipo 01 y Tipo 02 · Ejercicios 1 y 2)
-   ========================================================== */
+/* T1 y T2 - EJ1 y EJ2 - CSS */
 .exam-section {
     display: flex;
     flex-direction: column;
@@ -594,7 +592,7 @@ a {
     gap: 6px;
 }
 
-/* ---------- Tipo 01 · Ejercicio 1: caja con border-radius: 10px ---------- */
+/* T1 EJ1 - CSS */
 .exam-section.is-green {
     background-color: green;
 }
@@ -612,7 +610,7 @@ a {
     background-color: #ffffff;
 }
 
-/* ---------- Tipo 02 · Ejercicio 1: círculo con border-radius: 50% ---------- */
+/* T2 EJ1 - CSS */
 .exam-circle {
     width: 6rem;
     height: 6rem;
@@ -621,7 +619,7 @@ a {
     transition: background-color 0.3s;
 }
 
-/* ---------- Ejercicio 2 (Tipo 01 y Tipo 02): formulario y tarjetas ---------- */
+/* T1 y T2 EJ2 - CSS */
 .exam-form {
     display: flex;
     flex-wrap: wrap;

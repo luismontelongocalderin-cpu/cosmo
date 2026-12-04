@@ -90,11 +90,7 @@ listenOnPlanetForm();
 
 
 
-// ==========================================================
-// JS · EXAMEN TIPO 01 · EJERCICIO 1
-// Al pulsar "Cambiar": mensaje en consola + la caja y la sección
-// alternan entre blanco y verde (se usa la clase "is-green")
-// ==========================================================
+// T1 EJ1 - JS
 let examT1Green = false;
 
 function toggleExamT1() {
@@ -112,11 +108,7 @@ function listenOnExamT1Button() {
 }
 
 
-// ==========================================================
-// JS · EXAMEN TIPO 02 · EJERCICIO 1
-// Al pulsar un botón (Verde, Azul o Rojo): mensaje en consola
-// y el círculo cambia al color del botón pulsado
-// ==========================================================
+// T2 EJ1 - JS
 function changeExamT2Circle(event) {
     const button = event.target.closest("button");
     if (!button) {
@@ -134,10 +126,7 @@ function listenOnExamT2Buttons() {
 }
 
 
-// ==========================================================
-// JS · EXAMEN TIPO 01 · EJERCICIO 2
-// Array de objetos JSON { team, points } + formulario para añadir
-// ==========================================================
+// T1 EJ2 - JS
 let teams = [
     { team: "UD Las Palmas", points: 30 },
     { team: "Real Madrid", points: 25 },
@@ -189,10 +178,7 @@ function listenOnTeamForm() {
 }
 
 
-// ==========================================================
-// JS · EXAMEN TIPO 02 · EJERCICIO 2
-// Array de objetos JSON { phrase, likes } con botones + y -
-// ==========================================================
+// T2 EJ2 - JS
 let phrases = [
     { phrase: "Más vale pájaro en mano que ciento volando", likes: 1 },
     { phrase: "Más vale prevenir que curar", likes: 2 },
@@ -260,7 +246,7 @@ function listenOnPhraseList() {
 }
 
 
-// ---------- Arranque del examen (Tipo 01 y Tipo 02) ----------
+// Arranque T1 y T2
 listenOnExamT1Button();
 listenOnExamT2Buttons();
 showTeams();
