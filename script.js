@@ -13,7 +13,7 @@ mainNav.addEventListener("click", function (event) {
     }
 });
 
-// ---------- Sun ----------
+
 let isDay = false;
 
 function toggleSun() {
@@ -33,7 +33,7 @@ function listenOnSunButton() {
     sunButton.addEventListener("click", toggleSun);
 }
 
-// ---------- Planets ----------
+
 let planets = [
     { planet: "Júpiter", points: 30 },
     { planet: "Saturno", points: 25 },
