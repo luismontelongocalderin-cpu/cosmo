@@ -552,3 +552,113 @@ a {
         gap: 10px;
     }
 }
+
+/* ==========================================================
+   CSS · EXAMEN (Tipo 01 y Tipo 02 · Ejercicios 1 y 2)
+   ========================================================== */
+.exam-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 40px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.exam-title {
+    font-size: 24px;
+}
+
+.exam-text {
+    font-weight: bold;
+}
+
+.exam-button {
+    padding: 2px 8px;
+    border: 1px solid #767676;
+    border-radius: 4px;
+    background-color: #efefef;
+    color: #000000;
+    cursor: pointer;
+}
+
+.exam-button:hover {
+    background-color: #d4d4d4;
+}
+
+.exam-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+/* ---------- Tipo 01 · Ejercicio 1: caja con border-radius: 10px ---------- */
+.exam-section.is-green {
+    background-color: green;
+}
+
+.exam-box {
+    width: 6rem;
+    height: 6rem;
+    border: 1px solid #000000;
+    border-radius: 10px;
+    background-color: green;
+    transition: background-color 0.3s;
+}
+
+.exam-section.is-green .exam-box {
+    background-color: #ffffff;
+}
+
+/* ---------- Tipo 02 · Ejercicio 1: círculo con border-radius: 50% ---------- */
+.exam-circle {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background-color: gray;
+    transition: background-color 0.3s;
+}
+
+/* ---------- Ejercicio 2 (Tipo 01 y Tipo 02): formulario y tarjetas ---------- */
+.exam-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.exam-form input {
+    padding: 2px 4px;
+    border: 1px solid #767676;
+    border-radius: 4px;
+}
+
+.exam-list {
+    width: 75%;
+    max-width: 700px;
+}
+
+.exam-card {
+    margin: 1rem 0;
+    padding: 0.8rem;
+    border: 1px solid #000000;
+    border-radius: 10px;
+    background-color: cyan;
+}
+
+.exam-card p {
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .exam-list {
+        width: 100%;
+    }
+
+    .exam-form {
+        flex-direction: column;
+    }
+}
