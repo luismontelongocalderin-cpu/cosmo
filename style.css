@@ -4,13 +4,26 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
 body {
     background-color: #0c1222;
     color: #ffffff;
     font-family: Arial, sans-serif;
 }
 
+a {
+    text-decoration: none;
+}
+
+/* ---------- Header ---------- */
 .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     background-color: #121b33;
     padding: 20px 40px;
     display: flex;
@@ -22,20 +35,29 @@ body {
     color: #ffffff;
     font-size: 20px;
     font-weight: bold;
-    text-decoration: none;
+}
+
+.menu-button {
+    display: none;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
 }
 
 .nav a {
     color: #9cb3d9;
-    text-decoration: none;
     margin-left: 20px;
     font-size: 16px;
+    transition: color 0.3s;
 }
 
 .nav a:hover {
     color: #5c8aff;
 }
 
+/* ---------- Hero ---------- */
 .hero {
     text-align: center;
     padding: 70px 20px;
@@ -68,22 +90,29 @@ body {
     display: inline-block;
     background-color: #3b82f6;
     color: #ffffff;
-    text-decoration: none;
     padding: 12px 25px;
     border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
 .btn-hero:hover {
     background-color: #2563eb;
+    transform: scale(1.06);
 }
 
+/* ---------- Sections ---------- */
+/* The padding keeps the content centered (max 1000px)
+   while the background of dark sections fills the full width */
 .section {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 20px;
+    min-height: 100vh;
+    padding: 40px max(20px, calc((100% - 1000px) / 2));
     text-align: center;
+}
+
+.section-dark {
+    background-color: #121b33;
 }
 
 .section-title {
@@ -97,20 +126,34 @@ body {
     margin-bottom: 35px;
 }
 
-.cards-container {
+/* ---------- Cards, missions and curiosities (same flex layout) ---------- */
+.cards-container,
+.missions-container,
+.curiosities-container {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 20px;
 }
 
-.card {
+.card,
+.mission,
+.curiosity {
+    flex: 0 0 calc((100% - 40px) / 3);
     background-color: #141f36;
     border: 1px solid #233458;
     border-radius: 10px;
-    width: 290px;
     text-align: left;
     overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover,
+.mission:hover,
+.curiosity:hover {
+    transform: translateY(-8px);
+    border-color: #5c8aff;
+    box-shadow: 0 10px 25px rgba(92, 138, 255, 0.3);
 }
 
 .card img {
@@ -118,6 +161,11 @@ body {
     height: 180px;
     object-fit: cover;
     display: block;
+    transition: transform 0.4s;
+}
+
+.card:hover img {
+    transform: scale(1.1);
 }
 
 .card-content {
@@ -135,7 +183,8 @@ body {
     line-height: 1.5;
 }
 
-.datos-rapidos {
+/* ---------- Quick facts (aside) ---------- */
+.quick-facts {
     display: flex;
     justify-content: space-around;
     flex-wrap: wrap;
@@ -147,96 +196,203 @@ body {
     margin-top: 40px;
 }
 
-.dato strong {
+.fact i {
+    display: block;
+    font-size: 24px;
+    color: #5c8aff;
+    margin-bottom: 8px;
+}
+
+.fact strong {
     display: block;
     font-size: 26px;
     color: #5c8aff;
     margin-bottom: 5px;
 }
 
-.dato span {
+.fact span {
     color: #a0aec0;
     font-size: 14px;
 }
 
-.visor-container {
-    max-width: 600px;
-    margin: 0 auto;
+/* ---------- Missions ---------- */
+.mission {
+    padding: 20px;
+    border-left: 4px solid #5c8aff;
 }
 
-.visor-caja {
-    background-color: #141f36;
-    border: 1px solid #233458;
+.mission-year {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #5c8aff;
+    margin-bottom: 5px;
+}
+
+.mission h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.mission p {
+    color: #a0aec0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- Curiosities ---------- */
+.curiosity {
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.curiosity i {
+    display: block;
+    font-size: 32px;
+    color: #5c8aff;
+    margin-bottom: 10px;
+}
+
+.curiosity h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.curiosity p {
+    color: #a0aec0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- Gallery ---------- */
+.gallery-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.gallery-item {
+    position: relative;
+    flex: 0 0 calc((100% - 48px) / 5);
     border-radius: 10px;
     overflow: hidden;
 }
 
-.visor-caja img {
+.gallery-item img {
     width: 100%;
-    height: 350px;
+    height: 180px;
     object-fit: cover;
     display: block;
+    transition: transform 0.4s;
 }
 
-.visor-pie {
+.gallery-item figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 8px;
+    background-color: rgba(0, 0, 0, 0.7);
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.12);
+}
+
+.gallery-item:hover figcaption {
+    opacity: 1;
+}
+
+/* ---------- Footer ---------- */
+.footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 20px;
-    font-size: 16px;
-}
-
-.contador {
-    background-color: #1e2d4d;
-    color: #5c8aff;
-    padding: 4px 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.visor-botones {
-    margin-top: 20px;
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-}
-
-.visor-botones button {
-    background-color: #3b82f6;
-    color: #ffffff;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.visor-botones button:hover {
-    background-color: #2563eb;
-}
-
-.footer {
-    text-align: center;
-    padding: 30px 20px;
+    gap: 20px;
+    padding: 30px 40px;
     border-top: 1px solid #233458;
+    background-color: #121b33;
     color: #718096;
     font-size: 14px;
-    margin-top: 50px;
 }
 
+.footer-links {
+    display: flex;
+    gap: 18px;
+}
+
+.footer-links a,
+.footer-social a {
+    color: #9cb3d9;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+    color: #5c8aff;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+    font-size: 24px;
+}
+
+.footer-social a:hover {
+    transform: scale(1.2);
+}
+
+/* ---------- Tablet (up to 1024px) ---------- */
+@media (max-width: 1024px) {
+    .header {
+        padding: 20px 30px;
+    }
+
+    .card,
+    .mission,
+    .curiosity {
+        flex: 0 0 calc((100% - 20px) / 2);
+    }
+
+    .gallery-item {
+        flex: 0 0 calc((100% - 24px) / 3);
+    }
+
+    .footer {
+        padding: 30px;
+    }
+}
+
+/* ---------- Mobile (up to 768px) ---------- */
 @media (max-width: 768px) {
     .header {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav {
+        display: none;
         flex-direction: column;
-        gap: 15px;
-        padding: 20px;
-        text-align: center;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .nav.open {
+        display: flex;
     }
 
     .nav a {
-        margin: 0 10px;
-        font-size: 16px;
+        margin-left: 0;
+        padding: 12px 0;
+        border-bottom: 1px solid #233458;
     }
 
     .hero {
@@ -255,21 +411,32 @@ body {
         font-size: 24px;
     }
 
-    .card {
-        width: 100%;
-        max-width: 350px;
+    .card,
+    .mission,
+    .curiosity {
+        flex: 0 0 100%;
     }
 
-    .visor-caja img {
-        height: 250px;
-    }
-
-    .visor-botones {
+    .quick-facts {
         flex-direction: column;
-        padding: 0 20px;
     }
 
-    .visor-botones button {
-        width: 100%;
+    .gallery-item {
+        flex: 0 0 calc((100% - 12px) / 2);
+    }
+
+    .gallery-item img {
+        height: 140px;
+    }
+
+    .footer {
+        flex-direction: column;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 10px;
     }
 }

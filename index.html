@@ -1,31 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cosmos Explorer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header class="header">
-        <a href="#inicio" class="logo">COSMOS</a>
-        <nav class="nav">
-            <a href="#inicio">Inicio</a>
-            <a href="#informacion">Información</a>
-            <a href="#visor">Galería</a>
+        <a href="#home" class="logo"><i class="fa-solid fa-rocket"></i> COSMOS</a>
+        <button type="button" id="menu-button" class="menu-button" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav id="main-nav" class="nav">
+            <a href="#home">Inicio</a>
+            <a href="#information">Información</a>
+            <a href="#missions">Misiones</a>
+            <a href="#curiosities">Curiosidades</a>
+            <a href="#gallery">Galería</a>
         </nav>
     </header>
 
     <main>
-        <section id="inicio" class="hero">
+        <section id="home" class="hero">
             <span class="badge">ESPACIO EXTERIOR</span>
             <h1>Explora los Secretos del Universo</h1>
             <p>Descubre datos fascinantes sobre los planetas y disfruta de nuestra galería fotográfica espacial.</p>
-            <a href="#visor" class="btn-hero">Ver fotos del espacio</a>
+            <a href="#gallery" class="btn-hero">Ver fotos del espacio</a>
         </section>
 
-        <section id="informacion" class="section">
+        <section id="information" class="section">
             <h2 class="section-title">Misterios del Espacio</h2>
             <p class="section-desc">Un vistazo a nuestro vecindario cósmico y sus maravillas.</p>
 
@@ -55,77 +63,168 @@
                 </article>
             </div>
 
-            <div class="datos-rapidos">
-                <div class="dato">
+            <aside class="quick-facts">
+                <div class="fact">
+                    <i class="fa-solid fa-hourglass-half"></i>
                     <strong>13.800 M</strong>
                     <span>Años de edad del universo</span>
                 </div>
-                <div class="dato">
+                <div class="fact">
+                    <i class="fa-solid fa-galaxy"></i>
                     <strong>2 Billones</strong>
                     <span>Galaxias estimadas</span>
                 </div>
-                <div class="dato">
+                <div class="fact">
+                    <i class="fa-solid fa-bolt"></i>
                     <strong>300.000 km/s</strong>
                     <span>Velocidad de la luz</span>
                 </div>
+            </aside>
+        </section>
+
+        <section id="missions" class="section section-dark">
+            <h2 class="section-title">Grandes Misiones</h2>
+            <p class="section-desc">Hitos reales de la exploración espacial.</p>
+
+            <div class="missions-container">
+                <article class="mission">
+                    <span class="mission-year">1969</span>
+                    <h3>Apolo 11</h3>
+                    <p>El 20 de julio, Neil Armstrong y Buzz Aldrin se convirtieron en los primeros seres humanos en pisar la Luna.</p>
+                </article>
+                <article class="mission">
+                    <span class="mission-year">1977</span>
+                    <h3>Voyager 1</h3>
+                    <p>Lanzada el 5 de septiembre, es el objeto fabricado por el ser humano más lejano a la Tierra. Entró en el espacio interestelar en 2012.</p>
+                </article>
+                <article class="mission">
+                    <span class="mission-year">1990</span>
+                    <h3>Telescopio Hubble</h3>
+                    <p>Puesto en órbita el 24 de abril, ha enviado imágenes que han cambiado lo que sabemos sobre la edad y el tamaño del universo.</p>
+                </article>
+                <article class="mission">
+                    <span class="mission-year">1998</span>
+                    <h3>Estación Espacial Internacional</h3>
+                    <p>Se lanzó su primer módulo. Desde el año 2000 siempre hay astronautas viviendo a bordo.</p>
+                </article>
+                <article class="mission">
+                    <span class="mission-year">2021</span>
+                    <h3>Perseverance</h3>
+                    <p>El 18 de febrero aterrizó el rover de la NASA en el cráter Jezero de Marte para buscar señales de vida antigua.</p>
+                </article>
+                <article class="mission">
+                    <span class="mission-year">2021</span>
+                    <h3>Telescopio James Webb</h3>
+                    <p>Lanzado el 25 de diciembre, observa el universo en infrarrojo y capta las primeras galaxias que se formaron.</p>
+                </article>
             </div>
         </section>
 
-        <section id="visor" class="section">
+        <section id="curiosities" class="section">
+            <h2 class="section-title">Curiosidades Cósmicas</h2>
+            <p class="section-desc">Datos que te sorprenderán.</p>
+
+            <div class="curiosities-container">
+                <article class="curiosity">
+                    <i class="fa-solid fa-sun"></i>
+                    <h3>La luz del Sol</h3>
+                    <p>Tarda unos 8 minutos y 20 segundos en llegar hasta la Tierra.</p>
+                </article>
+                <article class="curiosity">
+                    <i class="fa-solid fa-ring"></i>
+                    <h3>Venus</h3>
+                    <p>Su día es más largo que su año: tarda 243 días terrestres en girar sobre sí mismo y 225 en orbitar el Sol.</p>
+                </article>
+                <article class="curiosity">
+                    <i class="fa-solid fa-temperature-low"></i>
+                    <h3>Mercurio</h3>
+                    <p>Da una vuelta al Sol en solo 88 días, pero es más frío que Venus porque casi no tiene atmósfera.</p>
+                </article>
+                <article class="curiosity">
+                    <i class="fa-solid fa-wind"></i>
+                    <h3>Neptuno</h3>
+                    <p>Tiene los vientos más rápidos del sistema solar, con ráfagas que superan los 2.000 km/h.</p>
+                </article>
+                <article class="curiosity">
+                    <i class="fa-solid fa-moon"></i>
+                    <h3>La Luna</h3>
+                    <p>Se aleja de la Tierra unos 3,8 centímetros cada año.</p>
+                </article>
+                <article class="curiosity">
+                    <i class="fa-solid fa-user-astronaut"></i>
+                    <h3>Los astronautas</h3>
+                    <p>Crecen unos centímetros en el espacio porque la columna se estira sin gravedad.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="gallery" class="section section-dark">
             <h2 class="section-title">Ventana al Espacio</h2>
-            <p class="section-desc">Usa los botones para ir pasando las fotos guardadas en el programa.</p>
+            <p class="section-desc">Diez imágenes de nuestro universo.</p>
 
-            <div class="visor-container">
-                <div class="visor-caja">
-                    <img id="foto-imagen" src="images/gallery-earth.jpg" alt="Foto espacial">
-                    <div class="visor-pie">
-                        <span id="foto-titulo">Planeta Tierra desde el espacio</span>
-                        <span id="foto-contador" class="contador">1 / 10</span>
-                    </div>
-                </div>
-
-                <div class="visor-botones">
-                    <button onclick="cambiarFoto(-1)">Anterior</button>
-                    <button onclick="cambiarFoto(1)">Siguiente</button>
-                </div>
+            <div class="gallery-container">
+                <figure class="gallery-item">
+                    <img src="images/gallery-earth.jpg" alt="Planeta Tierra desde el espacio">
+                    <figcaption>Planeta Tierra desde el espacio</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-moon.jpg" alt="La Luna en la oscuridad">
+                    <figcaption>La Luna en la oscuridad</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-mars.jpg" alt="Marte, el planeta rojo">
+                    <figcaption>Marte, el planeta rojo</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-saturn.jpg" alt="Saturno y sus anillos">
+                    <figcaption>Saturno y sus anillos</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-jupiter.jpg" alt="Júpiter y su gran tormenta">
+                    <figcaption>Júpiter y su gran tormenta</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-nebula.jpg" alt="Nebulosa brillante">
+                    <figcaption>Nebulosa brillante</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-galaxy.jpg" alt="Galaxia espiral lejana">
+                    <figcaption>Galaxia espiral lejana</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-astronaut.jpg" alt="Astronauta en el espacio">
+                    <figcaption>Astronauta en el espacio</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-rocket.jpg" alt="Despegue de cohete">
+                    <figcaption>Despegue de cohete</figcaption>
+                </figure>
+                <figure class="gallery-item">
+                    <img src="images/gallery-stars.jpg" alt="Campo de estrellas">
+                    <figcaption>Campo de estrellas</figcaption>
+                </figure>
             </div>
         </section>
     </main>
 
     <footer class="footer">
-        <p>Cosmos Explorer - Página simple de exploración espacial</p>
+        <div class="footer-brand">
+            <a href="#home" class="logo"><i class="fa-solid fa-rocket"></i> COSMOS</a>
+            <p>Página de exploración espacial.</p>
+        </div>
+        <nav class="footer-links">
+            <a href="#information">Información</a>
+            <a href="#missions">Misiones</a>
+            <a href="#curiosities">Curiosidades</a>
+            <a href="#gallery">Galería</a>
+        </nav>
+        <div class="footer-social">
+            <a href="https://github.com/" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.nasa.gov/" aria-label="NASA"><i class="fa-solid fa-satellite"></i></a>
+        </div>
     </footer>
 
-    <script>
-        const fotos = [
-            { src: "images/gallery-earth.jpg", titulo: "Planeta Tierra desde el espacio" },
-            { src: "images/gallery-moon.jpg", titulo: "La Luna en la oscuridad" },
-            { src: "images/gallery-mars.jpg", titulo: "Marte, el planeta rojo" },
-            { src: "images/gallery-saturn.jpg", titulo: "Saturno y sus anillos" },
-            { src: "images/gallery-jupiter.jpg", titulo: "Júpiter y su gran tormenta" },
-            { src: "images/gallery-nebula.jpg", titulo: "Nebulosa brillante" },
-            { src: "images/gallery-galaxy.jpg", titulo: "Galaxia espiral lejana" },
-            { src: "images/gallery-astronaut.jpg", titulo: "Astronauta en el espacio" },
-            { src: "images/gallery-rocket.jpg", titulo: "Despegue de cohete" },
-            { src: "images/gallery-stars.jpg", titulo: "Campo de estrellas" }
-        ];
-
-        let indice = 0;
-
-        function cambiarFoto(paso) {
-            indice = indice + paso;
-
-            if (indice < 0) {
-                indice = fotos.length - 1;
-            }
-            if (indice >= fotos.length) {
-                indice = 0;
-            }
-
-            document.getElementById("foto-imagen").src = fotos[indice].src;
-            document.getElementById("foto-titulo").textContent = fotos[indice].titulo;
-            document.getElementById("foto-contador").textContent = (indice + 1) + " / " + fotos.length;
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
+
 </html>
