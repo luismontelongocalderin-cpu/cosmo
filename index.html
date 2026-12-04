@@ -26,6 +26,13 @@
     </header>
 
     <main>
+        <section id="sun" class="practice-section sun-section">
+            <h2 class="practice-title">El sol</h2>
+            <div id="sun-circle" class="sun-circle"></div>
+            <p class="practice-text">Pulsa el botón para cambiar entre el día y la noche:</p>
+            <button type="button" id="sun-button" class="practice-button">Alternar</button>
+        </section>
+
         <section id="home" class="hero">
             <span class="badge">ESPACIO EXTERIOR</span>
             <h1>Explora los Secretos del Universo</h1>
@@ -70,7 +77,7 @@
                     <span>Años de edad del universo</span>
                 </div>
                 <div class="fact">
-                    <i class="fa-solid fa-galaxy"></i>
+                    <i class="fa-solid fa-star"></i>
                     <strong>2 Billones</strong>
                     <span>Galaxias estimadas</span>
                 </div>
@@ -204,6 +211,22 @@
                     <figcaption>Campo de estrellas</figcaption>
                 </figure>
             </div>
+        </section>
+
+        <section id="planets" class="practice-section">
+            <h2 class="practice-title">Puntos de los planetas</h2>
+
+            <form id="planet-form" class="practice-form">
+                <label for="planet">Planeta:</label>
+                <input type="text" id="planet" name="planet">
+
+                <label for="points">Puntos:</label>
+                <input type="number" id="points" name="points" min="0">
+
+                <button type="submit" class="practice-button">Añadir planeta</button>
+            </form>
+
+            <div id="planet-list" class="practice-list"></div>
         </section>
     </main>
 

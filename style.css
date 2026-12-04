@@ -307,6 +307,99 @@ a {
     opacity: 1;
 }
 
+/* ---------- Practice sections (sun and planets) ---------- */
+.practice-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.practice-title {
+    font-size: 30px;
+}
+
+.practice-text {
+    color: #a0aec0;
+}
+
+.practice-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #3b82f6;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.practice-button:hover {
+    background-color: #2563eb;
+}
+
+/* ---------- Sun ---------- */
+.sun-section {
+    background-color: #000000;
+    color: #ffffff;
+    transition: background-color 0.4s;
+}
+
+.sun-section.is-day {
+    background-color: #bfdbfe;
+    color: #0c1222;
+}
+
+.sun-section.is-day .practice-text {
+    color: #334155;
+}
+
+.sun-circle {
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background-color: gray;
+    transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+.sun-section.is-day .sun-circle {
+    background-color: yellow;
+    box-shadow: 0 0 40px yellow;
+}
+
+/* ---------- Planets ---------- */
+.practice-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.practice-form input {
+    padding: 6px;
+    border: 1px solid #233458;
+    border-radius: 6px;
+}
+
+.practice-list {
+    width: 75%;
+}
+
+.planet-card {
+    margin: 1rem 0;
+    padding: 0.8rem;
+    border: 1px solid #233458;
+    border-radius: 10px;
+    background-color: #141f36;
+}
+
+.planet-card p {
+    margin-bottom: 0.5rem;
+}
+
 /* ---------- Footer ---------- */
 .footer {
     display: flex;
@@ -362,6 +455,10 @@ a {
         flex: 0 0 calc((100% - 24px) / 3);
     }
 
+    .practice-list {
+        width: 90%;
+    }
+
     .footer {
         padding: 30px;
     }
@@ -407,7 +504,8 @@ a {
         font-size: 16px;
     }
 
-    .section-title {
+    .section-title,
+    .practice-title {
         font-size: 24px;
     }
 
@@ -427,6 +525,20 @@ a {
 
     .gallery-item img {
         height: 140px;
+    }
+
+    .practice-form {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .practice-form input,
+    .practice-form .practice-button {
+        width: 100%;
+    }
+
+    .practice-list {
+        width: 100%;
     }
 
     .footer {
