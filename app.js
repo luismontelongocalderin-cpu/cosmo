@@ -1,71 +1,252 @@
-// Plantilla: Manipulación de Estilos y Eventos de Click
-(() => {
-  const changeColorBtn = document.getElementById("change-color-btn");
-  const interactionBox = document.getElementById("interaction-box");
 
-  if (changeColorBtn && interactionBox) {
-    changeColorBtn.onclick = function() {
-      interactionBox.classList.toggle("active-state");
-      console.log("Botón de cambio de color pulsado. Estado alternado.");
-    };
-  }
-})();
+/* EJERCICIO 1: Círculo que cambia de color */
 
-// Plantilla: Lista Dinámica JSON
-(() => {
-  const quotesList = [
-    { phrase: "La simplicidad es el alma de la eficiencia.", likes: 5 },
-    { phrase: "Haz hoy lo que otros no quieren, haz mañana lo que otros no pueden.", likes: 12 },
-    { phrase: "El código limpio siempre parece que fue escrito por alguien que se preocupa.", likes: 8 }
-  ];
+function listenOnGreenButton() {
+    const greenButton = document.getElementById("green-button");
+    greenButton.addEventListener("click", changeColorToGreen);
+}
 
-  // VARIANTE (equipos-futbol): const quotesList = [{ team: "Real Madrid", points: 45 }, { team: "FC Barcelona", points: 42 }];
+function changeColorToGreen() {
+    console.log("Se pulsó el botón Verde");
+    const planetCircle = document.getElementById("planet-circle");
+    planetCircle.style.backgroundColor = "green";
+}
 
-  function renderDynamicList() {
-    const container = document.getElementById('dynamic-list-output');
-    if (!container) return;
-    container.innerHTML = "";
+function listenOnBlueButton() {
+    const blueButton = document.getElementById("blue-button");
+    blueButton.addEventListener("click", changeColorToBlue);
+}
 
-    quotesList.forEach((item, index) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="card-content">
-          <p>"${item.phrase || item.team}"</p>
-          <span class="badge">Likes: <span id="likes-${index}">${item.likes !== undefined ? item.likes : item.points}</span></span>
-        </div>
-        <div class="card-actions">
-          <button class="btn-action" onclick="incrementLikes(${index})"><i class="fa-solid fa-plus"></i></button>
-          <button class="btn-action" onclick="decrementLikes(${index})"><i class="fa-solid fa-minus"></i></button>
-        </div>
-      `;
-      container.appendChild(card);
-    });
-  }
+function changeColorToBlue() {
+    console.log("Se pulsó el botón Azul");
+    const planetCircle = document.getElementById("planet-circle");
+    planetCircle.style.backgroundColor = "blue";
+}
 
-  window.incrementLikes = function(index) {
-    console.log(`Pulsado botón + de la frase con índice ${index}`);
-    quotesList[index].likes = (quotesList[index].likes || quotesList[index].points) + 1;
-    renderDynamicList();
-  };
+function listenOnRedButton() {
+    const redButton = document.getElementById("red-button");
+    redButton.addEventListener("click", changeColorToRed);
+}
 
-  window.decrementLikes = function(index) {
-    console.log(`Pulsado botón - de la frase con índice ${index}`);
-    const currentVal = quotesList[index].likes !== undefined ? quotesList[index].likes : quotesList[index].points;
-    if (currentVal > 0) {
-      if (quotesList[index].likes !== undefined) {
-        quotesList[index].likes -= 1;
-      } else {
-        quotesList[index].points -= 1;
-      }
+function changeColorToRed() {
+    console.log("Se pulsó el botón Rojo");
+    const planetCircle = document.getElementById("planet-circle");
+    planetCircle.style.backgroundColor = "red";
+}
+
+listenOnGreenButton();
+listenOnBlueButton();
+listenOnRedButton();
+
+
+/* EJERCICIO 1: Caja y sección */
+
+let boxColor = "green";
+
+function listenOnChangeButton() {
+    const changeButton = document.getElementById("change-button");
+    changeButton.addEventListener("click", changeColors);
+}
+
+function changeColors() {
+    console.log(`Se pulsó el botón para cambiar el color del fondo a ${boxColor}`);
+
+    const signalBox = document.getElementById("signal-box");
+    const signalSection = document.getElementById("signal-capsule");
+
+    if (boxColor == "green") {
+        boxColor = "white";
+        signalBox.style.backgroundColor = "green";
+        signalSection.style.backgroundColor = "white";
+        signalSection.style.color = "#0c1222";
+        return;
     }
-    renderDynamicList();
-  };
 
-  window.addNewItem = function() {
-    quotesList.push({ phrase: "Nuevo conocimiento adquirido en LND.", likes: 1 });
-    renderDynamicList();
-  };
+    boxColor = "green";
+    signalBox.style.backgroundColor = "white";
+    signalSection.style.backgroundColor = "green";
+    signalSection.style.color = "#ffffff";
+}
 
-  document.addEventListener('DOMContentLoaded', renderDynamicList);
-})();
+listenOnChangeButton();
+
+
+/* EJERCICIO 1: Tres cajas de colores */
+
+function changeColor(id, color, number) {
+    const box = document.getElementById(id);
+
+    console.log("Se hizo clic en la caja " + number);
+
+    if (box.style.backgroundColor === color) {
+        box.style.backgroundColor = "gray";
+    } else {
+        box.style.backgroundColor = color;
+    }
+}
+
+function connectBox(id, color, number) {
+    const box = document.getElementById(id);
+
+    box.addEventListener("click", () => {
+        changeColor(id, color, number);
+    });
+}
+
+connectBox("red-box", "red", 1);
+connectBox("blue-box", "blue", 2);
+connectBox("green-box", "green", 3);
+
+
+/* EJERCICIO 2: Frases con likes */
+
+let phrases = [
+    { phrase: "Un pequeño paso para el hombre, un gran salto para la humanidad", likes: 1 },
+    { phrase: "Somos polvo de estrellas", likes: 2 },
+    { phrase: "La Tierra es la cuna de la humanidad, pero no se puede vivir siempre en la cuna", likes: 3 }
+];
+
+function showPhrases() {
+    const quoteListContainer = document.getElementById("quote-list-container");
+
+    let allPhrases = "";
+
+    for (let i = 0; i < phrases.length; i++) {
+        allPhrases += `
+            <article class="quote-card">
+                <p>${phrases[i].phrase}</p>
+                <p>(${phrases[i].likes} likes)</p>
+                <button class="quote-btn" onclick="addLikeToPhrase(${i})">+</button>
+                <button class="quote-btn" onclick="removeLikeFromPhrase(${i})">-</button>
+            </article>
+        `;
+    }
+
+    quoteListContainer.innerHTML = allPhrases;
+}
+
+function addLikeToPhrase(id) {
+    console.log(`Se pulsó el botón + de la frase ${id}`);
+
+    phrases[id].likes++;
+
+    showPhrases();
+}
+
+function removeLikeFromPhrase(id) {
+    console.log(`Se pulsó el botón - de la frase ${id}`);
+
+    if (phrases[id].likes == 0) return;
+
+    phrases[id].likes--;
+
+    showPhrases();
+}
+
+showPhrases();
+
+
+/* EJERCICIO 2: Equipos con puntos */
+
+let teams = [
+    { team: "NASA", points: 30 },
+    { team: "ESA", points: 25 },
+    { team: "JAXA", points: 20 }
+];
+
+function listenOnTeamFormSubmit() {
+    const teamForm = document.getElementById("team-form");
+    teamForm.addEventListener("submit", addTeam);
+}
+
+function addTeam(event) {
+    event.preventDefault();
+
+    const team = event.target.team.value.trim();
+    const points = event.target.points.value.trim();
+
+    if (!team || !points) {
+        console.log("Faltan datos.");
+        return;
+    }
+
+    const newTeam = {
+        team: team,
+        points: Number(points)
+    };
+
+    teams.push(newTeam);
+
+    console.log(`Se ha añadido el equipo ${team}`);
+
+    event.target.reset();
+
+    showTeams();
+}
+
+function showTeams() {
+    const teamListContainer = document.getElementById("team-list-container");
+
+    let allTeams = "";
+
+    for (let i = 0; i < teams.length; i++) {
+        allTeams += `
+            <article class="team-card">
+                <p>${teams[i].team}</p>
+                <p>(${teams[i].points} puntos)</p>
+            </article>
+        `;
+    }
+
+    teamListContainer.innerHTML = allTeams;
+}
+
+showTeams();
+listenOnTeamFormSubmit();
+
+
+/* EJERCICIO 2: Películas */
+
+let movies = [
+    { title: "Apolo 13", year: 1995 },
+    { title: "Gravity", year: 2013 },
+    { title: "Interstellar", year: 2014 },
+    { title: "Marte", year: 2015 }
+];
+
+function showMovies() {
+    const container = document.getElementById("movie-list-container");
+
+    let allMovies = "";
+
+    for (let i = 0; i < movies.length; i++) {
+        allMovies += `
+            <article class="movie-card">
+                <p>${movies[i].title}</p>
+                <p>(${movies[i].year})</p>
+                <button class="movie-btn" onclick="deleteMovie(${i})">Eliminar</button>
+                <button class="movie-btn" onclick="showInfoInConsole(${i})">Mostrar Info en Consola</button>
+            </article>
+        `;
+    }
+
+    if (movies.length === 0) {
+        allMovies = "<p>No hay películas en el listado</p>";
+    }
+
+    container.innerHTML = allMovies;
+}
+
+function deleteMovie(index) {
+    console.log(`Se eliminó ${movies[index].title} (índice ${index})`);
+
+    movies.splice(index, 1);
+
+    showMovies();
+}
+
+function showInfoInConsole(index) {
+    console.log(`La película se llama ${movies[index].title} y es del año ${movies[index].year}`);
+}
+
+showMovies();

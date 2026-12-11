@@ -1,222 +1,531 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Cosmos Explorer</title>
-    <!-- Icon library (only allowed library: Font Awesome) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Own styles, always right before the closing head tag -->
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body>
 
+    <!-- HEADER -->
     <header class="header">
-        <a href="#home" class="logo"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i> COSMOS</a>
+
+        <a href="#" class="logo">
+            <i class="fas fa-globe"></i> Cosmos Explorer
+        </a>
+
         <nav class="nav">
-            <a href="#home">Inicio</a>
-            <a href="#information">Información</a>
-            <a href="#missions">Misiones</a>
-            <a href="#curiosities">Curiosidades</a>
-            <a href="#gallery">Galería</a>
-  <a href="#color-interaction">Interacción</a>
-</nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#planetas">Planetas</a>
+            <a href="#misiones">Misiones</a>
+            <a href="#curiosidades">Curiosidades</a>
+            <a href="#galeria">Galería</a>
+        </nav>
+
     </header>
 
-    <main>
-        <!-- Section 1: hero -->
-        <section id="home" class="hero">
-            <span class="badge">ESPACIO EXTERIOR</span>
-            <h1>Explora los Secretos del Universo</h1>
-            <p>Descubre datos fascinantes sobre los planetas y disfruta de nuestra galería fotográfica espacial.</p>
-            <a href="#gallery" class="btn-hero"><i class="fa-solid fa-camera" aria-hidden="true"></i> Ver fotos del espacio</a>
-        </section>
 
-        <!-- Section 2: planets information -->
-        <section id="information" class="section">
-            <h2 class="section-title">Misterios del Espacio</h2>
-            <p class="section-desc">Un vistazo a nuestro vecindario cósmico y sus maravillas.</p>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
 
-            <div class="cards-container">
-                <article class="card">
-                    <img src="images/earth.jpg" alt="Planeta Tierra">
-                    <div class="card-content">
-                        <h3>Planeta Tierra</h3>
-                        <p>El único lugar conocido con vida en el cosmos. Viaja a gran velocidad alrededor del Sol en un delicado equilibrio.</p>
-                    </div>
-                </article>
+        <span class="badge">EXPLORA EL UNIVERSO</span>
 
-                <article class="card">
-                    <img src="images/mars.jpg" alt="Planeta Marte">
-                    <div class="card-content">
-                        <h3>Marte</h3>
-                        <p>El planeta rojo posee cañones inmensos y el Monte Olimpo, el volcán más grande de todo el sistema solar.</p>
-                    </div>
-                </article>
+        <h1>Descubre los misterios del Cosmos</h1>
 
-                <article class="card">
-                    <img src="images/saturn.jpg" alt="Planeta Saturno">
-                    <div class="card-content">
-                        <h3>Saturno</h3>
-                        <p>Gigante gaseoso con anillos espectaculares formados por millones de pedazos de hielo y roca espacial.</p>
-                    </div>
-                </article>
+        <p>
+            Un viaje por el espacio, los planetas y los secretos
+            que esconde nuestro universo.
+        </p>
+
+        <a href="#planetas" class="btn-hero">
+            Comenzar exploración
+        </a>
+
+    </section>
+
+
+    <!-- PLANETAS -->
+    <section class="section" id="planetas">
+
+        <h2 class="section-title">Nuestro Sistema Solar</h2>
+
+        <p class="section-desc">
+            Conoce algunos de los planetas que forman nuestro sistema solar.
+        </p>
+
+        <div class="cards-container">
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9"
+                     alt="Mercurio">
+
+                <div class="card-content">
+                    <h3>Mercurio</h3>
+                    <p>
+                        Es el planeta más cercano al Sol y también
+                        el más pequeño del sistema solar.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1614732484003-ef9881555dc3"
+                     alt="Venus">
+
+                <div class="card-content">
+                    <h3>Venus</h3>
+                    <p>
+                        Es el planeta más caliente debido a su
+                        densa atmósfera.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4"
+                     alt="Tierra">
+
+                <div class="card-content">
+                    <h3>Tierra</h3>
+                    <p>
+                        Nuestro hogar. Es el único planeta conocido
+                        que alberga vida.
+                    </p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679"
+                     alt="Marte">
+
+                <div class="card-content">
+                    <h3>Marte</h3>
+                    <p>
+                        Conocido como el planeta rojo por el óxido
+                        de hierro de su superficie.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+
+        <!-- DATOS RÁPIDOS -->
+        <div class="quick-facts">
+
+            <div class="fact">
+                <strong>8</strong>
+                <span>Planetas</span>
             </div>
 
-            <div class="quick-facts">
-                <div class="fact">
-                    <strong>13.800 M</strong>
-                    <span>Años de edad del universo</span>
-                </div>
-                <div class="fact">
-                    <strong>2 Billones</strong>
-                    <span>Galaxias estimadas</span>
-                </div>
-                <div class="fact">
-                    <strong>300.000 km/s</strong>
-                    <span>Velocidad de la luz</span>
-                </div>
+            <div class="fact">
+                <strong>1</strong>
+                <span>Estrella: el Sol</span>
             </div>
+
+            <div class="fact">
+                <strong>4.600 M</strong>
+                <span>Años de antigüedad</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISIONES -->
+    <section class="section" id="misiones">
+
+        <h2 class="section-title">Misiones Espaciales</h2>
+
+        <p class="section-desc">
+            Algunas de las misiones más importantes de la exploración espacial.
+        </p>
+
+        <div class="missions-container">
+
+            <article class="mission">
+                <div class="mission-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+
+                <h3>Apollo 11</h3>
+
+                <p>
+                    Primera misión que consiguió llevar seres humanos
+                    a la superficie de la Luna.
+                </p>
+            </article>
+
+            <article class="mission">
+                <div class="mission-icon">
+                    <i class="fas fa-satellite"></i>
+                </div>
+
+                <h3>Voyager</h3>
+
+                <p>
+                    Sondas espaciales que exploran las regiones
+                    más lejanas del sistema solar.
+                </p>
+            </article>
+
+            <article class="mission">
+                <div class="mission-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+
+                <h3>Perseverance</h3>
+
+                <p>
+                    Rover enviado a Marte para estudiar su superficie
+                    y buscar indicios de vida antigua.
+                </p>
+            </article>
+
+            <article class="mission">
+                <div class="mission-icon">
+                    <i class="fas fa-telescope"></i>
+                </div>
+
+                <h3>James Webb</h3>
+
+                <p>
+                    Telescopio espacial que observa galaxias,
+                    estrellas y planetas lejanos.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CURIOSIDADES -->
+    <section class="section" id="curiosidades">
+
+        <h2 class="section-title">Curiosidades del Universo</h2>
+
+        <p class="section-desc">
+            Datos sorprendentes sobre el espacio.
+        </p>
+
+        <div class="curiosities-layout">
+
+            <article class="curiosity-list">
+
+                <h3>
+                    <i class="fas fa-star"></i>
+                    El universo es enorme
+                </h3>
+
+                <p>
+                    El universo observable contiene miles de millones
+                    de galaxias.
+                </p>
+
+                <h3>
+                    <i class="fas fa-meteor"></i>
+                    Hay lluvia de diamantes
+                </h3>
+
+                <p>
+                    Algunos científicos creen que en planetas como
+                    Neptuno podrían producirse precipitaciones de diamantes.
+                </p>
+
+                <h3>
+                    <i class="fas fa-clock"></i>
+                    El tiempo puede variar
+                </h3>
+
+                <p>
+                    Según la teoría de la relatividad, el tiempo puede
+                    transcurrir de manera diferente dependiendo de la gravedad
+                    y la velocidad.
+                </p>
+
+            </article>
+
+            <aside class="curiosity-aside">
+
+                <h3>
+                    <i class="fas fa-lightbulb"></i>
+                    ¿Sabías que...?
+                </h3>
+
+                <p>
+                    La luz del Sol tarda aproximadamente ocho minutos
+                    y veinte segundos en llegar a la Tierra.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALERÍA -->
+    <section class="section" id="galeria">
+
+        <h2 class="section-title">Galería Espacial</h2>
+
+        <p class="section-desc">
+            Explora algunas imágenes del universo.
+        </p>
+
+        <div class="viewer-container">
+
+            <div class="viewer-box">
+
+                <img id="gallery-image"
+                     src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564"
+                     alt="Imagen del espacio">
+
+                <div class="viewer-footer">
+                    <span id="photo-title">Nebulosa espacial</span>
+                    <span class="counter" id="photo-counter">1 / 4</span>
+                </div>
+
+            </div>
+
+            <div class="viewer-buttons">
+
+                <button onclick="changePhoto(-1)">
+                    <i class="fas fa-arrow-left"></i> Anterior
+                </button>
+
+                <button onclick="changePhoto(1)">
+                    Siguiente <i class="fas fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================================================== -->
+    <!-- EJERCICIO 1: CAMBIAR COLOR DEL CÍRCULO -->
+    <!-- Para activarlo, elimina los comentarios de este bloque -->
+    <!-- ================================================== -->
+
+    <!--
+    <section class="section color-interaction-section">
+
+        <h2 class="section-title">Cambiar color del círculo</h2>
+
+        <div id="planet-circle"
+             class="interaction-box"
+             style="border-radius: 50%;">
+        </div>
+
+        <button id="green-button" class="btn-action">Verde</button>
+        <button id="blue-button" class="btn-action">Azul</button>
+        <button id="red-button" class="btn-action">Rojo</button>
+
+    </section>
+    -->
+
+
+    <!-- ================================================== -->
+    <!-- EJERCICIO 2: CAMBIAR COLORES DE CAJAS -->
+    <!-- ================================================== -->
+
+    <!--
+    <section class="section color-interaction-section">
+
+        <h2 class="section-title">Cambiar colores de la sección</h2>
+
+        <div id="box" class="interaction-box"></div>
+
+        <section id="section">
+            <h3>Sección interactiva</h3>
+            <p>Pulsa el botón para cambiar los colores.</p>
         </section>
 
-        <!-- Section 3: space missions -->
-        <section id="missions" class="section">
-            <h2 class="section-title">Grandes Misiones</h2>
-            <p class="section-desc">Viajes que han cambiado la forma de ver el universo.</p>
+        <button id="change-button" class="btn-action">
+            Cambiar colores
+        </button>
 
-            <div class="missions-container">
-                <article class="mission">
-                    <i class="fa-solid fa-moon mission-icon" aria-hidden="true"></i>
-                    <h3>Apolo 11</h3>
-                    <p>En 1969 fue la primera misión en llevar personas a la Luna. Neil Armstrong dio el primer paso.</p>
-                </article>
+    </section>
+    -->
 
-                <article class="mission">
-                    <i class="fa-solid fa-satellite mission-icon" aria-hidden="true"></i>
-                    <h3>Voyager 1</h3>
-                    <p>Lanzada en 1977, es el objeto humano más lejano. Ya viaja fuera de nuestro sistema solar.</p>
-                </article>
 
-                <article class="mission">
-                    <i class="fa-solid fa-robot mission-icon" aria-hidden="true"></i>
-                    <h3>Rovers de Marte</h3>
-                    <p>Pequeños robots que recorren Marte buscando agua y señales de vida antigua.</p>
-                </article>
+    <!-- ================================================== -->
+    <!-- EJERCICIO 3: TRES CAJAS DE COLORES -->
+    <!-- ================================================== -->
 
-                <article class="mission">
-                    <i class="fa-solid fa-satellite-dish mission-icon" aria-hidden="true"></i>
-                    <h3>Telescopio James Webb</h3>
-                    <p>Nos muestra galaxias muy lejanas y nos ayuda a entender cómo nació el universo.</p>
-                </article>
-            </div>
-        </section>
+    <!--
+    <section class="section color-interaction-section">
 
-        <!-- Section 4: curiosities with an aside -->
-        <section id="curiosities" class="section">
-            <h2 class="section-title">Curiosidades Cósmicas</h2>
-            <p class="section-desc">Datos que te van a sorprender.</p>
+        <h2 class="section-title">Cajas de colores</h2>
 
-            <div class="curiosities-layout">
-                <article class="curiosity-list">
-                    <h3><i class="fa-solid fa-sun" aria-hidden="true"></i> El Sol</h3>
-                    <p>Es una estrella tan grande que dentro de ella cabrían más de un millón de planetas como la Tierra.</p>
+        <div class="cards-container">
 
-                    <h3><i class="fa-solid fa-meteor" aria-hidden="true"></i> Los meteoritos</h3>
-                    <p>Cada día caen a la Tierra toneladas de polvo y rocas del espacio, pero casi todas se queman en el aire.</p>
+            <div id="red-box" class="interaction-box"></div>
 
-                    <h3><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i> Los astronautas</h3>
-                    <p>En el espacio no hay gravedad, así que los astronautas crecen unos centímetros mientras están allí.</p>
-                </article>
+            <div id="blue-box" class="interaction-box"></div>
 
-                <aside class="curiosity-aside">
-                    <h3><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> ¿Sabías que...?</h3>
-                    <p>Un día en Venus dura más que un año en Venus. Gira tan despacio que tarda más en dar una vuelta sobre sí mismo que en rodear el Sol.</p>
-                </aside>
-            </div>
-        </section>
+            <div id="green-box" class="interaction-box"></div>
 
-        <!-- Section 5: photo viewer (carousel) -->
-        <section id="gallery" class="section">
-            <h2 class="section-title">Ventana al Espacio</h2>
-            <p class="section-desc">Usa los botones para ir pasando las fotos guardadas en el programa.</p>
+        </div>
 
-            <div class="viewer-container">
-                <div class="viewer-box">
-                    <img id="photo-image" src="images/gallery-earth.jpg" alt="Foto espacial">
-                    <div class="viewer-footer">
-                        <span id="photo-title">Planeta Tierra desde el espacio</span>
-                        <span id="photo-counter" class="counter">1 / 10</span>
-                    </div>
-                </div>
+    </section>
+    -->
 
-                <div class="viewer-buttons">
-                    <button onclick="changePhoto(-1)"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Anterior</button>
-                    <button onclick="changePhoto(1)">Siguiente <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
-                </div>
-            </div>
-        </section>
-    
 
-<!-- Plantilla: Manipulación de Estilos y Eventos de Click -->
-<section id="color-interaction" class="section color-interaction-section">
-  <h2 class="section-title">Interacción de Colores y Eventos</h2>
-  <p class="section-desc">Pulsa el botón para cambiar el aspecto y registrar el evento en la consola.</p>
-  <div class="cards-container">
-    <div class="card">
-      <!-- VARIANTE (circulo): SUSTITUYE la clase de la caja por .interaction-circle para border-radius 50% -->
-      <div id="interaction-box" class="card-content interaction-box"></div>
-      <div class="viewer-buttons">
-        <button id="change-color-btn" class="btn-hero">Cambiar Color</button>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+    <!-- ================================================== -->
+    <!-- EJERCICIO 4: FRASES Y ME GUSTA -->
+    <!-- ================================================== -->
 
+    <!--
+    <section class="section dynamic-list-section">
+
+        <h2 class="section-title">Frases del universo</h2>
+
+        <p class="section-desc">
+            Dale me gusta a tus frases favoritas.
+        </p>
+
+        <div id="quote-list-container"
+             class="dynamic-cards-wrapper">
+        </div>
+
+    </section>
+    -->
+
+
+    <!-- ================================================== -->
+    <!-- EJERCICIO 5: EQUIPOS Y PUNTOS -->
+    <!-- ================================================== -->
+
+    <!--
+    <section class="section dynamic-list-section">
+
+        <h2 class="section-title">Clasificación de equipos</h2>
+
+        <form id="team-form">
+
+            <input type="text"
+                   id="team-name"
+                   placeholder="Nombre del equipo">
+
+            <input type="number"
+                   id="team-points"
+                   placeholder="Puntos">
+
+            <button type="submit" class="btn-action">
+                Añadir equipo
+            </button>
+
+        </form>
+
+        <div id="team-list-container"
+             class="dynamic-cards-wrapper">
+        </div>
+
+    </section>
+    -->
+
+
+    <!-- ================================================== -->
+    <!-- EJERCICIO 6: LISTA DE PELÍCULAS -->
+    <!-- ================================================== -->
+
+    <!--
+    <section class="section dynamic-list-section">
+
+        <h2 class="section-title">Películas espaciales</h2>
+
+        <p class="section-desc">
+            Consulta y administra la lista de películas.
+        </p>
+
+        <div id="movie-list-container"
+             class="dynamic-cards-wrapper">
+        </div>
+
+    </section>
+    -->
+
+
+    <!-- FOOTER -->
     <footer class="footer">
-        <p>Cosmos Explorer - Página simple de exploración espacial</p>
+
+        <p>© 2026 Cosmos Explorer. Explora el universo.</p>
+
         <nav class="footer-nav">
-            <a href="#information">Información</a>
-            <a href="#gallery">Galería</a>
-            <a href="#home"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Volver arriba</a>
+            <a href="#inicio">Inicio</a>
+            <a href="#planetas">Planetas</a>
+            <a href="#misiones">Misiones</a>
+            <a href="#galeria">Galería</a>
         </nav>
+
     </footer>
 
+
+    <!-- JAVASCRIPT DE LA GALERÍA -->
     <script>
+
         const photos = [
-            { src: "images/gallery-earth.jpg", title: "Planeta Tierra desde el espacio" },
-            { src: "images/gallery-moon.jpg", title: "La Luna en la oscuridad" },
-            { src: "images/gallery-mars.jpg", title: "Marte, el planeta rojo" },
-            { src: "images/gallery-saturn.jpg", title: "Saturno y sus anillos" },
-            { src: "images/gallery-jupiter.jpg", title: "Júpiter y su gran tormenta" },
-            { src: "images/gallery-nebula.jpg", title: "Nebulosa brillante" },
-            { src: "images/gallery-galaxy.jpg", title: "Galaxia espiral lejana" },
-            { src: "images/gallery-astronaut.jpg", title: "Astronauta en el espacio" },
-            { src: "images/gallery-rocket.jpg", title: "Despegue de cohete" },
-            { src: "images/gallery-stars.jpg", title: "Campo de estrellas" }
+            {
+                src: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564",
+                title: "Nebulosa espacial"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa",
+                title: "La Tierra desde el espacio"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b",
+                title: "Paisaje espacial"
+            },
+            {
+                src: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa",
+                title: "Nuestro planeta"
+            }
         ];
 
-        let index = 0;
+        let currentPhoto = 0;
 
         function changePhoto(step) {
-            index = index + step;
 
-            if (index < 0) {
-                index = photos.length - 1;
-            }
-            if (index >= photos.length) {
-                index = 0;
+            currentPhoto += step;
+
+            if (currentPhoto >= photos.length) {
+                currentPhoto = 0;
             }
 
-            document.getElementById("photo-image").src = photos[index].src;
-            document.getElementById("photo-title").textContent = photos[index].title;
-            document.getElementById("photo-counter").textContent = (index + 1) + " / " + photos.length;
+            if (currentPhoto < 0) {
+                currentPhoto = photos.length - 1;
+            }
+
+            document.getElementById("gallery-image").src =
+                photos[currentPhoto].src;
+
+            document.getElementById("photo-title").textContent =
+                photos[currentPhoto].title;
+
+            document.getElementById("photo-counter").textContent =
+                (currentPhoto + 1) + " / " + photos.length;
         }
+
     </script>
 
-  <script src="app.js"></script>
-</body>
+    <!-- APP.JS -->
+    <script src="app.js"></script>
 
+</body>
 </html>

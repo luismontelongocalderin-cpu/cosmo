@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -142,7 +143,6 @@ body {
     transition: transform 0.3s, border-color 0.3s;
 }
 
-/* Hover: the card goes up and its border lights up */
 .card:hover {
     transform: translateY(-8px);
     border-color: #5c8aff;
@@ -156,7 +156,6 @@ body {
     transition: transform 0.4s;
 }
 
-/* Hover: the planet photo zooms in */
 .card:hover img {
     transform: scale(1.08);
 }
@@ -218,7 +217,6 @@ body {
     transition: transform 0.3s, background-color 0.3s;
 }
 
-/* Hover: the mission goes up and changes color */
 .mission:hover {
     transform: translateY(-8px);
     background-color: #1a294d;
@@ -241,7 +239,7 @@ body {
     line-height: 1.5;
 }
 
-/* ===== Section: curiosities (article + aside) ===== */
+/* ===== Section: curiosities ===== */
 .curiosities-layout {
     display: flex;
     gap: 30px;
@@ -298,7 +296,7 @@ body {
     line-height: 1.6;
 }
 
-/* ===== Section: gallery (photo viewer) ===== */
+/* ===== Section: gallery ===== */
 .viewer-container {
     width: 100%;
     max-width: 600px;
@@ -320,7 +318,6 @@ body {
     transition: transform 0.4s;
 }
 
-/* Hover: the photo zooms in slowly */
 .viewer-box:hover img {
     transform: scale(1.05);
 }
@@ -394,8 +391,6 @@ body {
 }
 
 /* ===== Media queries ===== */
-
-/* Large tablets and small laptops */
 @media (max-width: 1024px) {
     .header {
         padding: 20px 25px;
@@ -418,7 +413,6 @@ body {
     }
 }
 
-/* Tablets and phones */
 @media (max-width: 768px) {
     .header {
         flex-direction: column;
@@ -491,7 +485,6 @@ body {
     }
 }
 
-/* Small phones */
 @media (max-width: 480px) {
     .logo {
         font-size: 18px;
@@ -530,83 +523,87 @@ body {
     }
 }
 
-/* Plantilla: Manipulación de Estilos y Eventos de Click */
+/* ===== Ejercicio: Manipulación de estilos ===== */
 .color-interaction-section {
-  background-color: var(--bg-card, #121b33);
-  text-align: center;
+    background-color: var(--bg-card, #121b33);
+    text-align: center;
 }
 
 .color-interaction-section .interaction-box {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 20px auto;
-  background-color: var(--primary, #5c8aff);
-  border-radius: 12px;
-  transition: background-color 0.3s ease, border-radius 0.3s ease;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px auto;
+    background-color: var(--primary, #5c8aff);
+    border-radius: 12px;
+    transition: background-color 0.3s ease, border-radius 0.3s ease;
 }
 
-/* VARIANTE (circulo): SUSTITUYE la regla de border-radius anterior para hacer la caja un círculo perfecto */
-/*
+/* Para convertir la caja en un círculo:
 .color-interaction-section .interaction-box {
-  border-radius: 50%;
+    border-radius: 50%;
 }
 */
 
 .color-interaction-section .interaction-box.active-state {
-  background-color: #10b981;
+    background-color: #10b981;
 }
 
-/* Plantilla: Lista Dinámica JSON */
+/* ===== Ejercicio: Lista dinámica ===== */
 .dynamic-list-section {
-  background-color: var(--color-surface, #121b33);
-  border-top: 1px solid var(--color-border, #1a294d);
-  padding: 3rem 1.5rem;
+    background-color: var(--color-surface, #121b33);
+    border-top: 1px solid var(--color-border, #1a294d);
+    padding: 3rem 1.5rem;
 }
+
 .dynamic-list-section .dynamic-cards-wrapper {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
 }
+
 .dynamic-list-section .card {
-  background-color: var(--color-card, #0c1222);
-  border: 1px solid var(--color-border, #1a294d);
-  border-radius: 12px;
-  padding: 1.5rem;
-  color: var(--color-text, #ffffff);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+    background-color: var(--color-card, #0c1222);
+    border: 1px solid var(--color-border, #1a294d);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: var(--color-text, #ffffff);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
+
 .dynamic-list-section .card-content p {
-  font-size: 1rem;
-  margin-bottom: 1rem;
-  color: var(--color-muted, #9cb3d9);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--color-muted, #9cb3d9);
 }
+
 .dynamic-list-section .card-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75krem;
-  margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
+
 .dynamic-list-section .badge {
-  background-color: var(--color-primary, #5c8aff);
-  color: #ffffff;
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-weight: bold;
+    background-color: var(--color-primary, #5c8aff);
+    color: #ffffff;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: bold;
 }
+
 .dynamic-list-section .btn-action {
-  background: var(--color-accent, #3b82f6);
-  color: white;
-  border: none;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s;
+    background: var(--color-accent, #3b82f6);
+    color: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
 }
+
 .dynamic-list-section .btn-action:hover {
-  background: var(--color-accent-hover, #2563eb);
+    background: var(--color-accent-hover, #2563eb);
 }
-/* VARIANTE (equipos-futbol): SUSTITUYE los textos de frases por puntos de equipos */
-/* .dynamic-list-section .section-title { content: 'Clasificación de Equipos'; } */
