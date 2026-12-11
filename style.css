@@ -6,7 +6,6 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
 }
 
 body {
@@ -15,15 +14,8 @@ body {
     font-family: Arial, sans-serif;
 }
 
-a {
-    text-decoration: none;
-}
-
-/* ---------- Header ---------- */
+/* ===== Header ===== */
 .header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
     background-color: #121b33;
     padding: 20px 40px;
     display: flex;
@@ -35,32 +27,40 @@ a {
     color: #ffffff;
     font-size: 20px;
     font-weight: bold;
+    text-decoration: none;
 }
 
-.menu-button {
-    display: none;
-    background: none;
-    border: none;
-    color: #ffffff;
-    font-size: 24px;
-    cursor: pointer;
+.logo i {
+    color: #5c8aff;
+    margin-right: 5px;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .nav a {
     color: #9cb3d9;
+    text-decoration: none;
     margin-left: 20px;
     font-size: 16px;
-    transition: color 0.3s;
 }
 
 .nav a:hover {
     color: #5c8aff;
 }
 
-/* ---------- Hero ---------- */
+/* ===== Hero ===== */
 .hero {
     text-align: center;
     padding: 70px 20px;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .badge {
@@ -90,29 +90,27 @@ a {
     display: inline-block;
     background-color: #3b82f6;
     color: #ffffff;
+    text-decoration: none;
     padding: 12px 25px;
     border-radius: 8px;
     font-size: 16px;
     font-weight: bold;
-    transition: background-color 0.3s, transform 0.3s;
 }
 
 .btn-hero:hover {
     background-color: #2563eb;
-    transform: scale(1.06);
 }
 
-/* ---------- Sections ---------- */
-/* The padding keeps the content centered (max 1000px)
-   while the background of dark sections fills the full width */
+/* ===== Sections ===== */
 .section {
+    max-width: 1000px;
     min-height: 100vh;
-    padding: 40px max(20px, calc((100% - 1000px) / 2));
+    margin: 0 auto;
+    padding: 40px 20px;
     text-align: center;
-}
-
-.section-dark {
-    background-color: #121b33;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .section-title {
@@ -126,34 +124,28 @@ a {
     margin-bottom: 35px;
 }
 
-/* ---------- Cards, missions and curiosities (same flex layout) ---------- */
-.cards-container,
-.missions-container,
-.curiosities-container {
+/* ===== Section: information (cards) ===== */
+.cards-container {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 20px;
 }
 
-.card,
-.mission,
-.curiosity {
-    flex: 0 0 calc((100% - 40px) / 3);
+.card {
     background-color: #141f36;
     border: 1px solid #233458;
     border-radius: 10px;
+    width: 290px;
     text-align: left;
     overflow: hidden;
-    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    transition: transform 0.3s, border-color 0.3s;
 }
 
-.card:hover,
-.mission:hover,
-.curiosity:hover {
+/* Hover: the card goes up and its border lights up */
+.card:hover {
     transform: translateY(-8px);
     border-color: #5c8aff;
-    box-shadow: 0 10px 25px rgba(92, 138, 255, 0.3);
 }
 
 .card img {
@@ -164,8 +156,9 @@ a {
     transition: transform 0.4s;
 }
 
+/* Hover: the planet photo zooms in */
 .card:hover img {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 .card-content {
@@ -183,7 +176,6 @@ a {
     line-height: 1.5;
 }
 
-/* ---------- Quick facts (aside) ---------- */
 .quick-facts {
     display: flex;
     justify-content: space-around;
@@ -194,13 +186,6 @@ a {
     border-radius: 10px;
     padding: 25px;
     margin-top: 40px;
-}
-
-.fact i {
-    display: block;
-    font-size: 24px;
-    color: #5c8aff;
-    margin-bottom: 8px;
 }
 
 .fact strong {
@@ -215,18 +200,34 @@ a {
     font-size: 14px;
 }
 
-/* ---------- Missions ---------- */
-.mission {
-    padding: 20px;
-    border-left: 4px solid #5c8aff;
+/* ===== Section: missions ===== */
+.missions-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.mission-year {
-    display: block;
-    font-size: 24px;
-    font-weight: bold;
+.mission {
+    background-color: #141f36;
+    border: 1px solid #233458;
+    border-radius: 10px;
+    width: 220px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+/* Hover: the mission goes up and changes color */
+.mission:hover {
+    transform: translateY(-8px);
+    background-color: #1a294d;
+}
+
+.mission-icon {
+    font-size: 36px;
     color: #5c8aff;
-    margin-bottom: 5px;
+    margin-bottom: 15px;
 }
 
 .mission h3 {
@@ -240,256 +241,195 @@ a {
     line-height: 1.5;
 }
 
-/* ---------- Curiosities ---------- */
-.curiosity {
-    padding: 25px 20px;
-    text-align: center;
-}
-
-.curiosity i {
-    display: block;
-    font-size: 32px;
-    color: #5c8aff;
-    margin-bottom: 10px;
-}
-
-.curiosity h3 {
-    font-size: 18px;
-    margin-bottom: 10px;
-}
-
-.curiosity p {
-    color: #a0aec0;
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-/* ---------- Gallery ---------- */
-.gallery-container {
+/* ===== Section: curiosities (article + aside) ===== */
+.curiosities-layout {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 30px;
+    text-align: left;
 }
 
-.gallery-item {
-    position: relative;
-    flex: 0 0 calc((100% - 48px) / 5);
+.curiosity-list {
+    flex: 2;
+}
+
+.curiosity-list h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    margin-top: 20px;
+}
+
+.curiosity-list h3:first-child {
+    margin-top: 0;
+}
+
+.curiosity-list h3 i {
+    color: #5c8aff;
+    margin-right: 8px;
+}
+
+.curiosity-list p {
+    color: #a0aec0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.curiosity-aside {
+    flex: 1;
+    background-color: #141f36;
+    border: 1px solid #233458;
+    border-left: 4px solid #5c8aff;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.curiosity-aside h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.curiosity-aside h3 i {
+    color: #5c8aff;
+    margin-right: 8px;
+}
+
+.curiosity-aside p {
+    color: #a0aec0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* ===== Section: gallery (photo viewer) ===== */
+.viewer-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.viewer-box {
+    background-color: #141f36;
+    border: 1px solid #233458;
     border-radius: 10px;
     overflow: hidden;
 }
 
-.gallery-item img {
+.viewer-box img {
     width: 100%;
-    height: 180px;
+    height: 350px;
     object-fit: cover;
     display: block;
     transition: transform 0.4s;
 }
 
-.gallery-item figcaption {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    padding: 8px;
-    background-color: rgba(0, 0, 0, 0.7);
-    font-size: 13px;
-    opacity: 0;
-    transition: opacity 0.3s;
+/* Hover: the photo zooms in slowly */
+.viewer-box:hover img {
+    transform: scale(1.05);
 }
 
-.gallery-item:hover img {
-    transform: scale(1.12);
-}
-
-.gallery-item:hover figcaption {
-    opacity: 1;
-}
-
-/* ---------- Practice sections (sun and planets) ---------- */
-.practice-section {
+.viewer-footer {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    padding: 40px 20px;
-    text-align: center;
-}
-
-.practice-title {
-    font-size: 30px;
-}
-
-.practice-text {
-    color: #a0aec0;
-}
-
-.practice-button {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 6px;
-    background-color: #3b82f6;
-    color: #ffffff;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.practice-button:hover {
-    background-color: #2563eb;
-}
-
-/* ---------- Sun ---------- */
-.sun-section {
-    background-color: #000000;
-    color: #ffffff;
-    transition: background-color 0.4s;
-}
-
-.sun-section.is-day {
-    background-color: #bfdbfe;
-    color: #0c1222;
-}
-
-.sun-section.is-day .practice-text {
-    color: #334155;
-}
-
-.sun-circle {
-    width: 6rem;
-    height: 6rem;
-    border-radius: 50%;
-    background-color: gray;
-    transition: background-color 0.4s, box-shadow 0.4s;
-}
-
-.sun-section.is-day .sun-circle {
-    background-color: yellow;
-    box-shadow: 0 0 40px yellow;
-}
-
-/* ---------- Planets ---------- */
-.practice-form {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-}
-
-.practice-form input {
-    padding: 6px;
-    border: 1px solid #233458;
-    border-radius: 6px;
-}
-
-.practice-list {
-    width: 75%;
-}
-
-.planet-card {
-    margin: 1rem 0;
-    padding: 0.8rem;
-    border: 1px solid #233458;
-    border-radius: 10px;
+    padding: 15px 20px;
+    font-size: 16px;
+    position: relative;
     background-color: #141f36;
 }
 
-.planet-card p {
-    margin-bottom: 0.5rem;
+.counter {
+    background-color: #1e2d4d;
+    color: #5c8aff;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-/* ---------- Footer ---------- */
+.viewer-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.viewer-buttons button {
+    background-color: #3b82f6;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.viewer-buttons button:hover {
+    background-color: #2563eb;
+}
+
+/* ===== Footer ===== */
 .footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
     padding: 30px 40px;
     border-top: 1px solid #233458;
-    background-color: #121b33;
     color: #718096;
     font-size: 14px;
+    margin-top: 50px;
 }
 
-.footer-links {
+.footer-nav {
     display: flex;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.footer-links a,
-.footer-social a {
+.footer-nav a {
     color: #9cb3d9;
-    transition: color 0.3s, transform 0.3s;
+    text-decoration: none;
 }
 
-.footer-links a:hover,
-.footer-social a:hover {
+.footer-nav a:hover {
     color: #5c8aff;
 }
 
-.footer-social {
-    display: flex;
-    gap: 20px;
-    font-size: 24px;
-}
+/* ===== Media queries ===== */
 
-.footer-social a:hover {
-    transform: scale(1.2);
-}
-
-/* ---------- Tablet (up to 1024px) ---------- */
+/* Large tablets and small laptops */
 @media (max-width: 1024px) {
     .header {
-        padding: 20px 30px;
-    }
-
-    .card,
-    .mission,
-    .curiosity {
-        flex: 0 0 calc((100% - 20px) / 2);
-    }
-
-    .gallery-item {
-        flex: 0 0 calc((100% - 24px) / 3);
-    }
-
-    .practice-list {
-        width: 90%;
+        padding: 20px 25px;
     }
 
     .footer {
-        padding: 30px;
+        padding: 30px 25px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .curiosities-layout {
+        gap: 20px;
+    }
+
+    .mission {
+        width: 45%;
     }
 }
 
-/* ---------- Mobile (up to 768px) ---------- */
+/* Tablets and phones */
 @media (max-width: 768px) {
     .header {
-        flex-wrap: wrap;
-        padding: 15px 20px;
-    }
-
-    .menu-button {
-        display: block;
-    }
-
-    .nav {
-        display: none;
         flex-direction: column;
-        width: 100%;
-        margin-top: 12px;
-    }
-
-    .nav.open {
-        display: flex;
+        gap: 15px;
+        padding: 20px;
+        text-align: center;
     }
 
     .nav a {
-        margin-left: 0;
-        padding: 12px 0;
-        border-bottom: 1px solid #233458;
+        margin: 0 10px;
+        font-size: 16px;
     }
 
     .hero {
@@ -504,159 +444,169 @@ a {
         font-size: 16px;
     }
 
-    .section-title,
-    .practice-title {
+    .section {
+        min-height: auto;
+        padding: 60px 20px;
+    }
+
+    .section-title {
         font-size: 24px;
     }
 
-    .card,
-    .mission,
-    .curiosity {
-        flex: 0 0 100%;
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .mission {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .curiosities-layout {
+        flex-direction: column;
+    }
+
+    .viewer-box img {
+        height: 250px;
+    }
+
+    .viewer-buttons {
+        flex-direction: column;
+        padding: 0 20px;
+    }
+
+    .viewer-buttons button {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .footer-nav {
+        justify-content: center;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav a {
+        margin: 0 6px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .badge {
+        font-size: 11px;
     }
 
     .quick-facts {
         flex-direction: column;
     }
 
-    .gallery-item {
-        flex: 0 0 calc((100% - 12px) / 2);
+    .viewer-box img {
+        height: 200px;
     }
 
-    .gallery-item img {
-        height: 140px;
-    }
-
-    .practice-form {
+    .viewer-footer {
         flex-direction: column;
-        width: 100%;
-    }
-
-    .practice-form input,
-    .practice-form .practice-button {
-        width: 100%;
-    }
-
-    .practice-list {
-        width: 100%;
-    }
-
-    .footer {
-        flex-direction: column;
-        padding: 30px 20px;
+        gap: 8px;
         text-align: center;
     }
 
-    .footer-links {
+    .footer-nav {
         flex-direction: column;
         gap: 10px;
     }
 }
 
-/* T1 y T2 - EJ1 y EJ2 - CSS */
-.exam-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 40px 20px;
-    background-color: #ffffff;
-    color: #000000;
-    text-align: center;
-    transition: background-color 0.3s;
+/* Plantilla: Manipulación de Estilos y Eventos de Click */
+.color-interaction-section {
+  background-color: var(--bg-card, #121b33);
+  text-align: center;
 }
 
-.exam-title {
-    font-size: 24px;
+.color-interaction-section .interaction-box {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px auto;
+  background-color: var(--primary, #5c8aff);
+  border-radius: 12px;
+  transition: background-color 0.3s ease, border-radius 0.3s ease;
 }
 
-.exam-text {
-    font-weight: bold;
+/* VARIANTE (circulo): SUSTITUYE la regla de border-radius anterior para hacer la caja un círculo perfecto */
+/*
+.color-interaction-section .interaction-box {
+  border-radius: 50%;
+}
+*/
+
+.color-interaction-section .interaction-box.active-state {
+  background-color: #10b981;
 }
 
-.exam-button {
-    padding: 2px 8px;
-    border: 1px solid #767676;
-    border-radius: 4px;
-    background-color: #efefef;
-    color: #000000;
-    cursor: pointer;
+/* Plantilla: Lista Dinámica JSON */
+.dynamic-list-section {
+  background-color: var(--color-surface, #121b33);
+  border-top: 1px solid var(--color-border, #1a294d);
+  padding: 3rem 1.5rem;
 }
-
-.exam-button:hover {
-    background-color: #d4d4d4;
+.dynamic-list-section .dynamic-cards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
-
-.exam-buttons {
-    display: flex;
-    gap: 6px;
+.dynamic-list-section .card {
+  background-color: var(--color-card, #0c1222);
+  border: 1px solid var(--color-border, #1a294d);
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: var(--color-text, #ffffff);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-
-/* T1 EJ1 - CSS */
-.exam-section.is-green {
-    background-color: green;
+.dynamic-list-section .card-content p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--color-muted, #9cb3d9);
 }
-
-.exam-box {
-    width: 6rem;
-    height: 6rem;
-    border: 1px solid #000000;
-    border-radius: 10px;
-    background-color: green;
-    transition: background-color 0.3s;
+.dynamic-list-section .card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75krem;
+  margin-top: 1rem;
 }
-
-.exam-section.is-green .exam-box {
-    background-color: #ffffff;
+.dynamic-list-section .badge {
+  background-color: var(--color-primary, #5c8aff);
+  color: #ffffff;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-weight: bold;
 }
-
-/* T2 EJ1 - CSS */
-.exam-circle {
-    width: 6rem;
-    height: 6rem;
-    border-radius: 50%;
-    background-color: gray;
-    transition: background-color 0.3s;
+.dynamic-list-section .btn-action {
+  background: var(--color-accent, #3b82f6);
+  color: white;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
 }
-
-/* T1 y T2 EJ2 - CSS */
-.exam-form {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
+.dynamic-list-section .btn-action:hover {
+  background: var(--color-accent-hover, #2563eb);
 }
-
-.exam-form input {
-    padding: 2px 4px;
-    border: 1px solid #767676;
-    border-radius: 4px;
-}
-
-.exam-list {
-    width: 75%;
-    max-width: 700px;
-}
-
-.exam-card {
-    margin: 1rem 0;
-    padding: 0.8rem;
-    border: 1px solid #000000;
-    border-radius: 10px;
-    background-color: cyan;
-}
-
-.exam-card p {
-    margin-bottom: 0.5rem;
-}
-
-@media (max-width: 768px) {
-    .exam-list {
-        width: 100%;
-    }
-
-    .exam-form {
-        flex-direction: column;
-    }
-}
+/* VARIANTE (equipos-futbol): SUSTITUYE los textos de frases por puntos de equipos */
+/* .dynamic-list-section .section-title { content: 'Clasificación de Equipos'; } */
