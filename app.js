@@ -1,55 +1,81 @@
-/* EJERCICIO 1: Círculo interactivo */
+/* EJERCICIO 1: Alternancia de color entre caja y sección */
 
-function changeExerciseColor(colorName, hexColor) {
-    console.log(`Se pulsó el botón ${colorName}`);
-    const circle = document.getElementById("circle-box");
-    if (circle) {
-        circle.style.backgroundColor = hexColor;
+let isSectionGreen = false;
+
+function cambiarColor() {
+    const section = document.getElementById("ejercicio-1");
+    const box = document.getElementById("caja-ejercicio-1");
+    if (!section || !box) return;
+
+    if (!isSectionGreen) {
+        section.style.backgroundColor = "green";
+        box.style.backgroundColor = "white";
+        console.log("se pulsó el botón para cambiar el color del fondo a green");
+        isSectionGreen = true;
+    } else {
+        section.style.backgroundColor = "white";
+        box.style.backgroundColor = "green";
+        console.log("se pulsó el botón para cambiar el color del fondo a white");
+        isSectionGreen = false;
     }
 }
 
+// Compatibilidad con versiones previas
+function changeExerciseColor(colorName, hexColor) {
+    cambiarColor();
+}
 
-/* EJERCICIO 2: Frases y Likes */
 
-let phrasesData = [
-    { phrase: "Más vale pájaro en mano que ciento volando", likes: 1 },
-    { phrase: "Más vale prevenir que curar", likes: 2 },
-    { phrase: "Es más sabio el diablo por viejo que por sabio", likes: 5 }
+/* EJERCICIO 2: Gestión de Equipos y Puntos */
+
+let teamsData = [
+    { team: "UD Las Palmas", points: 10 },
+    { team: "Real Madrid", points: 12 },
+    { team: "FC Barcelona", points: 15 },
+    { team: "Atlético de Madrid", points: 9 }
 ];
 
-function renderPhrases() {
-    const container = document.getElementById("exercise-2-container");
+function renderTeams() {
+    const container = document.getElementById("teams-container");
     if (!container) return;
 
     let html = "";
-
-    for (let i = 0; i < phrasesData.length; i++) {
+    for (let i = 0; i < teamsData.length; i++) {
         html += `
-            <article class="phrase-card">
-                <p>${phrasesData[i].phrase}</p>
-                <span>(${phrasesData[i].likes} likes)</span>
-                <div>
-                    <button class="phrase-btn" onclick="handleLike(${i}, 1)">+</button>
-                    <button class="phrase-btn" onclick="handleLike(${i}, -1)">-</button>
-                </div>
+            <article class="team-card">
+                <h3>${teamsData[i].team}</h3>
+                <p>${teamsData[i].points} puntos</p>
             </article>
         `;
     }
-
     container.innerHTML = html;
 }
 
-function handleLike(index, change) {
-    if (change > 0) {
-        console.log(`Se pulsó el botón + de la frase ${index}`);
-        phrasesData[index].likes += 1;
-    } else {
-        console.log(`Se pulsó el botón - de la frase ${index}`);
-        if (phrasesData[index].likes > 0) {
-            phrasesData[index].likes -= 1;
-        }
+function addTeam() {
+    const teamInput = document.getElementById("team-name");
+    const pointsInput = document.getElementById("team-points");
+
+    if (!teamInput || !pointsInput) return;
+
+    const team = teamInput.value.trim();
+    const points = pointsInput.value.trim();
+
+    if (!team || points === "" || isNaN(points)) {
+        console.log("Faltan datos");
+        return;
     }
-    renderPhrases();
+
+    const pointsNumber = Number(points);
+    teamsData.push({ team: team, points: pointsNumber });
+    console.log(`Se ha añadido el equipo ${team}`);
+    renderTeams();
+
+    teamInput.value = "";
+    pointsInput.value = "";
 }
 
-renderPhrases();
+// Inicializar listado
+document.addEventListener("DOMContentLoaded", () => {
+    renderTeams();
+});
+renderTeams();
