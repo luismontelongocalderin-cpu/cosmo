@@ -803,3 +803,192 @@ body {
         width: 70%;
     }
 }
+
+/* ===== SECCIÓN EJERCICIO 1: Our Departments ===== */
+.our-departments-section {
+    margin: 40px 2rem;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.our-departments-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.our-departments-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dept-card {
+    background-color: #88b8cc;
+    color: #1e293b;
+    padding: 20px;
+    border-radius: 4px;
+    text-align: left;
+}
+
+.dept-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.dept-card ul,
+.dept-card ol {
+    margin-left: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dept-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dept-card-web {
+    grid-column: span 2;
+}
+
+.dept-card-marketing {
+    grid-column: span 2;
+}
+
+/* Tablet (Ejercicio 1) */
+@media (max-width: 960px) and (min-width: 481px) {
+    .our-departments-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dept-card {
+        background-color: #d9534f;
+        color: #ffffff;
+    }
+
+    .dept-card-web,
+    .dept-card-marketing {
+        grid-column: span 1;
+    }
+}
+
+/* Mobile (Ejercicio 1) */
+@media (max-width: 480px) {
+    .our-departments-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dept-card {
+        background-color: #5cb85c;
+        color: #ffffff;
+    }
+
+    .dept-card-design {
+        grid-column: span 2;
+    }
+
+    .dept-card-photo {
+        grid-column: span 1;
+    }
+
+    .dept-card-video {
+        grid-column: span 1;
+    }
+
+    .dept-card-audio {
+        grid-column: span 2;
+    }
+
+    .dept-card-web {
+        grid-column: span 1;
+    }
+
+    .dept-card-marketing {
+        grid-column: span 1;
+    }
+}
+
+/* ===== SECCIÓN EJERCICIO 2: Explore the World ===== */
+.explore-world-section {
+    margin: 40px 2rem;
+    padding: 20px 0;
+    text-align: center;
+}
+
+.explore-world-title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.explore-world-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.explore-card {
+    background-color: #88b8cc;
+    color: #1e293b;
+    border-radius: 4px;
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.explore-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.explore-card-history,
+.explore-card-culture,
+.explore-card-nature {
+    padding: 20px;
+}
+
+.explore-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.explore-card p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.explore-card-img1 {
+    grid-row: span 2;
+}
+
+/* Tablet (Ejercicio 2) */
+@media (max-width: 960px) and (min-width: 481px) {
+    .explore-world-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .explore-card-img1 {
+        grid-row: span 1;
+    }
+}
+
+/* Mobile (Ejercicio 2) */
+@media (max-width: 480px) {
+    .explore-world-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .explore-card-img1 {
+        grid-row: span 1;
+    }
+}
