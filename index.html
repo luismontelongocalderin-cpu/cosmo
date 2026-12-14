@@ -33,6 +33,21 @@
     </header>
 
 
+    <!-- EJERCICIO 1: SECCIÓN "Ejercicio 1" -->
+    <section class="section" id="ejercicio-1">
+        <h2 class="section-title">Ejercicio 1</h2>
+        <div class="cards-container" style="justify-content: center; flex-direction: column; align-items: center;">
+            <div id="circle-box" class="circle-box" style="background-color: green;"></div>
+            <p class="section-desc" style="margin-top: 15px; margin-bottom: 10px;">Haz clic para cambiar el color de la caja:</p>
+            <div style="display: flex; gap: 10px;">
+                <button class="color-btn" onclick="changeExerciseColor('verde', '#22c55e')">Verde</button>
+                <button class="color-btn" onclick="changeExerciseColor('azul', '#3b82f6')">Azul</button>
+                <button class="color-btn" onclick="changeExerciseColor('rojo', '#ef4444')">Rojo</button>
+            </div>
+        </div>
+    </section>
+
+
     <!-- HERO -->
     <section class="hero" id="inicio">
 
@@ -49,18 +64,6 @@
             Comenzar exploración
         </a>
 
-    </section>
-
-
-    <!-- EJERCICIO 1: SECCIÓN "Ejercicio 1" -->
-    <section class="section" id="ejercicio-1">
-        <h2 class="section-title">Ejercicio 1</h2>
-        <div class="cards-container" style="justify-content: center;">
-            <div id="red-box" class="exercise-box" style="background-color: gray;">Roja</div>
-            <div id="blue-box" class="exercise-box" style="background-color: gray;">Azul</div>
-            <div id="green-box" class="exercise-box" style="background-color: gray;">Verde</div>
-        </div>
-        <p class="section-desc" style="margin-top: 20px;">Haz clic sobre las cajas para cambiar su color</p>
     </section>
 
 
@@ -330,8 +333,8 @@
     <!-- EJERCICIO 2: SECCIÓN "Ejercicio 2" -->
     <section class="section" id="ejercicio-2">
         <h2 class="section-title">Ejercicio 2</h2>
-        <p class="section-desc">(Elimina películas del listado y/o muestra su info en la Consola)</p>
-        <div id="movie-list-container" class="movie-container"></div>
+        <p class="section-desc">(Los botones + y - añaden/quitan likes)</p>
+        <div id="exercise-2-container" class="phrases-container"></div>
     </section>
 
 

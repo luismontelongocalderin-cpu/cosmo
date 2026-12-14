@@ -390,60 +390,72 @@ body {
 }
 
 /* ===== Ejercicio 1 Styles ===== */
-.exercise-box {
-    width: 120px;
-    height: 120px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-weight: bold;
-    cursor: pointer;
+.circle-box {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #22c55e;
     transition: background-color 0.3s ease;
 }
 
+.color-btn {
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.color-btn:hover {
+    background-color: #2563eb;
+}
+
 /* ===== Ejercicio 2 Styles ===== */
-.movie-container {
+.phrases-container {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
     gap: 20px;
 }
 
-.movie-card {
-    background-color: #38bdf8;
+.phrase-card {
+    background-color: #14b8a6;
     color: #0c1222;
     border-radius: 12px;
     padding: 20px;
-    width: 280px;
+    width: 100%;
+    max-width: 600px;
     text-align: center;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-.movie-card p {
+.phrase-card p {
     font-weight: bold;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
-.movie-card p:nth-child(2) {
+.phrase-card span {
+    display: block;
     font-size: 14px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
-.movie-btn {
+.phrase-btn {
     background-color: #0c1222;
     color: #ffffff;
     border: none;
-    padding: 8px 12px;
+    width: 36px;
+    height: 36px;
     border-radius: 6px;
-    margin: 5px;
+    margin: 0 5px;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: bold;
 }
 
-.movie-btn:hover {
+.phrase-btn:hover {
     background-color: #1e293b;
 }
 
