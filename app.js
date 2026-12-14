@@ -26,6 +26,90 @@ function changeExerciseColor(colorName, hexColor) {
 }
 
 
+/* EJERCICIO JAVASCRIPT: Cajas, formas, colores y array de logs */
+
+let currentShape = "redondo"; // estado inicial redondo
+let currentColor = "rojo";   // estado inicial rojo
+let consoleLogsArray = [];
+
+function logAndStore(msg) {
+    console.log(msg);
+    consoleLogsArray.push(msg);
+    renderLogs();
+}
+
+function renderLogs() {
+    const logsList = document.getElementById("js-logs-list");
+    if (!logsList) return;
+
+    let html = "";
+    for (let i = 0; i < consoleLogsArray.length; i++) {
+        html += `<li>${consoleLogsArray[i]}</li>`;
+    }
+    logsList.innerHTML = html;
+}
+
+function setShape(shape) {
+    const box1 = document.getElementById("js-box-1");
+    const box2 = document.getElementById("js-box-2");
+    if (!box1 || !box2) return;
+
+    if (shape === "cuadrado") {
+        if (currentShape === "cuadrado") {
+            logAndStore("La forma ya es cuadrada");
+        } else {
+            box1.classList.remove("js-round");
+            box1.classList.add("js-cuadrado");
+            box2.classList.remove("js-round");
+            box2.classList.add("js-cuadrado");
+            currentShape = "cuadrado";
+            logAndStore("Se ha cambiado la forma a cuadrada");
+        }
+    } else if (shape === "redondo") {
+        if (currentShape === "redondo") {
+            logAndStore("La forma ya es redonda");
+        } else {
+            box1.classList.remove("js-cuadrado");
+            box1.classList.add("js-round");
+            box2.classList.remove("js-cuadrado");
+            box2.classList.add("js-round");
+            currentShape = "redondo";
+            logAndStore("Se ha cambiado la forma a redonda");
+        }
+    }
+}
+
+function setColor(color) {
+    const box1 = document.getElementById("js-box-1");
+    const box2 = document.getElementById("js-box-2");
+    if (!box1 || !box2) return;
+
+    if (color === "rojo") {
+        if (currentColor === "rojo") {
+            logAndStore("El color ya es rojo");
+        } else {
+            box1.classList.remove("js-azul");
+            box1.classList.add("js-red");
+            box2.classList.remove("js-azul");
+            box2.classList.add("js-red");
+            currentColor = "rojo";
+            logAndStore("Se ha cambiado el color a rojo");
+        }
+    } else if (color === "azul") {
+        if (currentColor === "azul") {
+            logAndStore("El color ya es azul");
+        } else {
+            box1.classList.remove("js-red");
+            box1.classList.add("js-azul");
+            box2.classList.remove("js-red");
+            box2.classList.add("js-azul");
+            currentColor = "azul";
+            logAndStore("Se ha cambiado el color a azul");
+        }
+    }
+}
+
+
 /* EJERCICIO 2: Gestión de Equipos y Puntos */
 
 let teamsData = [
@@ -77,5 +161,6 @@ function addTeam() {
 // Inicializar listado
 document.addEventListener("DOMContentLoaded", () => {
     renderTeams();
+    renderLogs();
 });
 renderTeams();

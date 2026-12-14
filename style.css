@@ -446,6 +446,117 @@ body {
     background-color: #f1f5f9;
 }
 
+/* ===== Ejercicio JavaScript Section Styles ===== */
+.js-exercise-section {
+    max-width: 100%;
+    width: 100%;
+    background-color: #ffffff;
+    color: #111827;
+    text-align: center;
+    padding: 50px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 450px;
+}
+
+.js-exercise-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 800px;
+}
+
+.js-boxes-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.js-box {
+    width: 90px;
+    height: 90px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.js-box.js-round {
+    border-radius: 50%;
+}
+
+.js-box.js-cuadrado {
+    border-radius: 0;
+}
+
+.js-box.js-red {
+    background-color: #dc2626;
+}
+
+.js-box.js-azul {
+    background-color: #2563eb;
+}
+
+.js-buttons-col {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-width: 140px;
+}
+
+.js-btn {
+    background-color: #f1f5f9;
+    color: #111827;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.js-btn:hover {
+    background-color: #e2e8f0;
+}
+
+.js-logs-section {
+    max-width: 100%;
+    width: 100%;
+    background-color: #ffffff;
+    color: #111827;
+    text-align: center;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.js-logs-list {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.js-logs-list li {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #334155;
+}
+
 /* ===== Ejercicio 2 Styles ===== */
 .ejercicio-2-section {
     max-width: 100%;
