@@ -522,117 +522,215 @@ body {
     }
 }
 
-/* ===== Ejercicio 1 Styles ===== */
-.exercise-1-section {
-    margin: 0 2rem;
-    max-width: calc(100% - 4rem);
+/* ===== Ejercicio 1: Our Departments ===== */
+.departments-section {
+    padding: 50px 0;
 }
 
-.exercise-1-title {
+.departments-title {
+    font-size: 28px;
     text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 20px;
-    color: #ffffff;
+    margin-bottom: 25px;
 }
 
-.exercise-1-grid {
+.departments-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
+    margin: 0 2rem;
 }
 
-.exercise-1-box {
-    background-color: #7ab2b2;
-    color: #000000;
+.dept-card {
+    background-color: #5b92a5;
+    color: #111827;
     padding: 20px;
-    border-radius: 6px;
     text-align: left;
 }
 
-.exercise-1-box h3 {
+.dept-card h3 {
     font-size: 18px;
-    margin-bottom: 10px;
     font-weight: bold;
+    margin-bottom: 8px;
+    color: #111827;
 }
 
-.exercise-1-box p,
-.exercise-1-box li {
-    font-size: 14px;
-    color: #222222;
-}
-
-.exercise-1-box ul,
-.exercise-1-box ol {
+.dept-card ul,
+.dept-card ol {
+    margin: 0;
     padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
-/* Grid span adjustments for desktop */
-.exercise-1-box.design {
+.dept-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #111827;
+}
+
+.dept-web,
+.dept-marketing {
     grid-column: span 2;
 }
 
-.exercise-1-box.photography {
-    grid-column: span 2;
+/* ===== Ejercicio 2: Explore the World ===== */
+.explore-section {
+    padding: 50px 0;
 }
 
-.exercise-1-box.video {
-    grid-column: span 2;
+.explore-title {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.exercise-1-box.audio {
-    grid-column: span 2;
+.explore-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "img1 box1"
+        "img1 box2"
+        "box3 img2"
+        "box4 img2";
+    gap: 20px;
+    margin: 0 2rem;
 }
 
-.exercise-1-box.web {
-    grid-column: span 4;
+.world-city {
+    grid-area: img1;
 }
 
-.exercise-1-box.marketing {
-    grid-column: span 4;
+.world-history {
+    grid-area: box1;
 }
 
-/* Tablet View (max-width: 1024px) */
+.world-culture {
+    grid-area: box2;
+}
+
+.world-nature {
+    grid-area: box3;
+}
+
+.world-landscape {
+    grid-area: img2;
+}
+
+.world-activities {
+    grid-area: box4;
+}
+
+.world-card {
+    background-color: #79b3c3;
+    color: #111827;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.world-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #111827;
+}
+
+.world-card p {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+    color: #111827;
+}
+
+.world-img-box {
+    overflow: hidden;
+    min-height: 200px;
+}
+
+.world-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== Responsive Ejercicios ===== */
 @media (max-width: 1024px) {
-    .exercise-1-grid {
+    .departments-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dept-card {
+        background-color: #d9534f;
+    }
+
+    .dept-web,
+    .dept-marketing {
+        grid-column: span 1;
+    }
+
+    .explore-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "img1 img1"
+            "box1 box2"
+            "img2 img2"
+            "box3 box4";
+    }
+
+    .world-img-box {
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .departments-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .exercise-1-box {
-        background-color: #e06d6d;
+    .dept-card {
+        background-color: #71c26b;
     }
 
-    .exercise-1-box.design,
-    .exercise-1-box.photography,
-    .exercise-1-box.video,
-    .exercise-1-box.audio,
-    .exercise-1-box.web,
-    .exercise-1-box.marketing {
+    .dept-design {
+        grid-column: span 2;
+    }
+
+    .dept-photography {
         grid-column: span 1;
     }
-}
 
-/* Mobile View (max-width: 768px) */
-@media (max-width: 768px) {
-    .exercise-1-section {
-        margin: 0 1rem;
-        max-width: calc(100% - 2rem);
+    .dept-video {
+        grid-column: span 1;
     }
 
-    .exercise-1-grid {
+    .dept-audio {
+        grid-column: span 2;
+    }
+
+    .dept-web {
+        grid-column: span 1;
+    }
+
+    .dept-marketing {
+        grid-column: span 1;
+    }
+
+    .explore-grid {
         grid-template-columns: 1fr;
+        grid-template-areas:
+            "box1"
+            "img1"
+            "box2"
+            "box3"
+            "img2"
+            "box4";
     }
 
-    .exercise-1-box {
-        background-color: #87c38f;
-    }
-
-    .exercise-1-box.design,
-    .exercise-1-box.photography,
-    .exercise-1-box.video,
-    .exercise-1-box.audio,
-    .exercise-1-box.web,
-    .exercise-1-box.marketing {
-        grid-column: span 1;
+    .world-img-box {
+        min-height: 220px;
     }
 }
